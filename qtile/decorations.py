@@ -7,7 +7,7 @@ DECORATIONS_R = {
     ],
     "foreground": "#cdd6f4", 
     "font": "Iosevka",
-    "fontsize": 13,
+    "fontsize": 15,
 }
 
 DECORATIONS_L = {
@@ -17,7 +17,7 @@ DECORATIONS_L = {
     ],
     "foreground": "#cdd4f4",
     "font": "Iosevka",
-    "fontsize": 13,
+    "fontsize": 15,
 }
 
 DECORATIONS_LR = {

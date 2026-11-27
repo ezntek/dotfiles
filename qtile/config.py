@@ -8,6 +8,13 @@ from libqtile.lazy import lazy
 from keys import *
 import bars
 
+import subprocess
+from libqtile import hook
+@hook.subscribe.startup_once
+def autostart():
+    s = os.path.expanduser("~/.config/qtile/autostart.sh")
+    subprocess.call(s)
+
 layouts = [
     layout.Columns(border_focus="#c6a0f6", border_normal="#363a4f", border_width=2, margin=3),
     layout.Max(),
@@ -26,7 +33,7 @@ layouts = [
 
 widget_defaults = dict(
     font="Iosevka",
-    fontsize=13,
+    fontsize=15,
     padding=2,
 )
 extension_defaults = widget_defaults.copy()

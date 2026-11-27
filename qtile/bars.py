@@ -103,6 +103,7 @@ def bottom_main_screen():
             ),
             widget.ThermalSensor(
                 format=" T {temp}{unit} ",
+                foreground_alert="#ed8796"
             ),
             widget.Battery(
                 update_interval=2,
