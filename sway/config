@@ -1,0 +1,297 @@
+# Default config for sway
+#
+# Copy this to ~/.config/sway/config and edit it to your liking.
+#
+# Read `man 5 sway` for a complete reference.
+
+### Variables
+#
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+# Home row direction keys, like vim
+set $left h
+set $down n
+set $up e
+set $right i
+# Your preferred terminal emulator
+set $term foot
+# Your preferred application launcher
+set $menu fuzzel
+
+# autostart
+exec swayidle -w \
+    timeout 300 'pgrep -x swaylock || swaylock -f' \
+    timeout 400 'doas /usr/bin/zzz' \
+    before-sleep 'pgrep -x swaylock || swaylock -f'
+
+exec pipewire
+exec ~/.local/bin/runswayidle
+exec --no-startup-id gnome-keyring-daemon --start --components=secrets,ssh,pkcs11
+exec /usr/libexec/polkit-mate-authentication-agent-1 
+exec /usr/libexec/xdg-desktop-portal-wlr 
+exec /usr/libexec/xdg-desktop-portal-gtk 
+exec dbus-update-activation-environment --all && sleep 0.05
+exec gnome-keyring-daemon --start --components=secrets && sleep 0.05
+exec nextcloud
+
+# block sleep for fullscreen apps
+for_window [class=".*"] inhibit_idle fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen
+
+# === SWAYFX ONLY ===
+blur disable 
+blur_passes 4
+blur_radius 6
+corner_radius 4
+animation_duration_ms 80
+# === END SWAYFX ONLY ===
+
+# gaps
+gaps inner 3
+#smart_gaps on
+
+# appearance
+font pango:Iosevka Fixed 11
+default_border normal 1
+default_floating_border normal 1
+
+# Adjust top/bottom and left/right padding inside titlebars (horizontal vertical)
+titlebar_padding 5 2
+
+# Optional: hide borders when there is only one window on the workspace
+hide_edge_borders smart
+
+### Output configuration
+#
+# Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
+output * bg ~/Pictures/wallpapers/viaduct_sunset.png fill
+#
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+### Idle configuration
+#
+# Example configuration:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
+
+### Input configuration
+#
+# Example configuration:
+#
+input type:touchpad {
+    #dwt enabled
+    tap enabled
+    natural_scroll disabled
+    #middle_emulation enabled
+}
+
+input type:keyboard {
+    xkb_layout "us"
+    xkb_variant "colemak"
+    xkb_options "compose:caps"
+}
+#
+# You can also configure each device individually.
+# Read `man 5 sway-input` for more information about this section.
+
+### Key bindings
+#
+# Basics:
+#
+    # Start a terminal
+    bindsym $mod+Return exec $term
+    bindsym $mod+Ctrl+Return exec caja
+    bindsym $mod+Shift+Return exec librewolf
+    bindsym $mod+Shift+s exec ~/.local/bin/screenshot
+    bindsym $mod+Ctrl+s exec ~/.local/bin/screenshot fs
+    bindsym $mod+Mod1+s exec ~/.local/bin/screenshot window
+    bindsym $mod+L exec swaylock
+    bindsym $mod+M exec dunstctl set-paused toggle
+    bindsym $mod+Shift+a exec ~/.local/bin/sendacpi
+
+    # Kill focused window
+    bindsym $mod+w kill
+
+    # Start your launcher
+    bindsym $mod+space exec $menu
+
+    # Drag floating windows by holding down $mod and left mouse button.
+    # Resize them with right mouse button + $mod.
+    # Despite the name, also works for non-floating windows.
+    # Change normal to inverse to use left mouse button for resizing and right
+    # mouse button for dragging.
+    floating_modifier $mod normal
+
+    # Reload the configuration file
+    bindsym $mod+Shift+r reload
+
+    # Exit sway (logs you out of your Wayland session)
+    bindsym $mod+Shift+q exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+#
+# Moving around:
+#
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+
+    # Move the focused window with the same, but add Shift
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+
+#
+# Workspaces:
+#
+    # Switch to workspace
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+6 workspace number 6
+    bindsym $mod+7 workspace number 7
+    bindsym $mod+8 workspace number 8
+    bindsym $mod+9 workspace number 9
+    bindsym $mod+0 workspace number 10
+    # Move focused container to workspace
+    bindsym $mod+Shift+1 move container to workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3
+    bindsym $mod+Shift+4 move container to workspace number 4
+    bindsym $mod+Shift+5 move container to workspace number 5
+    bindsym $mod+Shift+6 move container to workspace number 6
+    bindsym $mod+Shift+7 move container to workspace number 7
+    bindsym $mod+Shift+8 move container to workspace number 8
+    bindsym $mod+Shift+9 move container to workspace number 9
+    bindsym $mod+Shift+0 move container to workspace number 10
+    # Note: workspaces can have any name you want, not just numbers.
+    # We just use 1-10 as the default.
+#
+# Layout stuff:
+#
+    # You can "split" the current object of your focus with
+    # $mod+b or $mod+v, for horizontal and vertical splits
+    # respectively.
+    bindsym $mod+b splith
+    bindsym $mod+v splitv
+
+    # Switch the current container between different layout styles
+    bindsym $mod+u layout stacking
+    bindsym $mod+y layout tabbed
+    bindsym $mod+o layout toggle split
+
+    # Make the current focus fullscreen
+    bindsym $mod+f fullscreen
+
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+Shift+f floating toggle
+
+    # Swap focus between the tiling area and the floating area
+    bindsym $mod+Shift+t focus mode_toggle
+
+    # Move focus to the parent container
+    bindsym $mod+a focus parent
+#
+# Scratchpad:
+#
+    # Sway has a "scratchpad", which is a bag of holding for windows.
+    # You can send windows there and get them back later.
+
+    # Move the currently focused window to the scratchpad
+    bindsym $mod+Shift+minus move scratchpad
+
+    # Show the next scratchpad window or hide the focused scratchpad window.
+    # If there are multiple scratchpad windows, this command cycles through them.
+    bindsym $mod+minus scratchpad show
+#
+# Resizing containers:
+#
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $mod+Ctrl+$left  resize shrink width 25px
+    bindsym $mod+Ctrl+$down  resize grow height 25px
+    bindsym $mod+Ctrl+$up    resize shrink height 25px
+    bindsym $mod+Ctrl+$right resize grow width 25px
+    bindsym $mod+Ctrl+Left   resize shrink width 25px
+    bindsym $mod+Ctrl+Down   resize grow height 25px
+    bindsym $mod+Ctrl+Up     resize shrink height 25px
+    bindsym $mod+Ctrl+Right  resize grow width 25px
+
+#
+# Utilities:
+#
+    # Special keys to adjust volume via PulseAudio
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+    # Special keys to control media via playerctl
+    bindsym --locked XF86AudioPlay exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioPrev exec playerctl previous
+    bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioStop exec playerctl stop
+
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+    # Special key to take a screenshot with grim
+    bindsym Print exec grim
+
+#
+# Status Bar:
+#
+# Read `man 5 sway-bar` for more information about this section.
+bar {
+    position bottom
+
+    # When the status_command prints a new line to stdout, swaybar updates.
+    # The default just shows the current date and time.
+    status_command i3status-rs ~/.config/i3status-rs/config.toml
+
+    tray_output *
+    height 24
+    status_padding 2
+    status_edge_padding 2
+    tray_padding 2
+
+    colors {
+        statusline #e2e2e3
+        background #222327
+        inactive_workspace #33353f #33353f #595f6f
+        separator #414550
+
+        #                   BOR      BG      TXT
+        #focused_workspace   #414550  #2c2e34 #e2e2e3
+        focused_workspace   #414550  #354157 #85d3f2
+        active_workspace    #414550  #354157 #85d3f2
+        inactive_workspace  #414550  #2c2e34 #7f8490
+        urgent_workspace    #414550  #55393d #ff6077
+    }
+}
+
+# class                 border  backgr. text    indicator child_border
+client.focused          #363944 #181819 #e2e2e3 #33353f   #595f6f
+client.focused_inactive #363944 #2c2e34 #7f8490 #2c2e34   #33353f
+client.unfocused        #181819 #222327 #7f8490 #2c2e34   #2c2e34
+client.urgent           #fc5d7c #55393d #e2e2e3 #fc5d7c   #fc5d7c
+
+include /etc/sway/config.d/*

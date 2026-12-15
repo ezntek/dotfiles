@@ -1,0 +1,38 @@
+#!/bin/sh
+export POSIXLY_CORRECT=
+
+set -e
+
+if [ "$1" = "-h" ] || [ "$1" = "--help" ] || [ "$1" = "help" ]; then
+    echo "USAGE: $0 [-h|--help|help]"
+    echo "       $0 [VERSION] [ARCH (default: x86_64)]"
+    exit 1
+fi
+
+cd ~/.local/share/
+
+VERS="$1"
+ARCH="${2:-x86_64}"
+file="helium-${VERS}-${ARCH}.AppImage"
+link="https://github.com/imputnet/helium-linux/releases/download/${VERS}/${file}"
+
+if [ ! -f "$file" ]; then
+    echo "downloading ${link}"
+    aria2c "${link}"
+fi
+
+if [ ! -d "helium-appimage" ]; then
+    echo "extracting $(realpath ${file})"
+    chmod +x ${file}
+    ./${file} --appimage-extract
+    mv squashfs-root helium-appimage
+    rm ${file}
+fi
+
+if [ ! -f "./applications/helium.desktop" ]; then
+    cp helium-appimage/helium.desktop applications/
+    escpath=$(echo "$(pwd)/helium-appimage/AppRun" | sed 's|/|\\/|g')
+    sed -i "s/Exec=helium/Exec=${escpath}/g" applications/helium.desktop
+fi
+
+

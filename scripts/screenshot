@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+path="/home/ezntek/Nextcloud/Pictures/screenshots/Screenshot-"$(date +"%Y_%m_%d_%H_%M_%S")".png"
+if [ "$1" = "fs" ]; then
+    kind="screen"
+    msg="Fullscreen screenshot"
+elif [ "$1" = "window" ]; then
+    kind="active"
+    msg="Screenshot of the active window"
+else
+    kind="area"
+    msg="Screenshot of an area"
+fi
+
+grimshot save ${kind} ${path}
+wl-copy --type image/png < ${path}
+notify-send "Screenshot" "$msg saved to $(basename $path)"

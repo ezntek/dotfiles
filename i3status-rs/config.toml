@@ -1,0 +1,89 @@
+icons_format = "{icon}"
+
+[theme]
+theme = "plain"
+[theme.overrides]
+idle_bg = "#222327"
+idle_fg = "#e2e2e3"
+good_bg = "#222327"
+good_fg = "#a7df78"
+warning_bg = "#222327" 
+warning_fg = "#f39660"
+critical_bg = "#222327" 
+critical_fg = "#ff6077" 
+info_bg = "#222327" 
+separator_bg = "#222327"
+separator = " | "
+
+[[block]]
+block = "cpu"
+interval = 1
+format = "$icon$utilization $frequency.eng(w:3,prefix:G,force_prefix) $boost"
+[block.icons_overrides]
+cpu_boost_on = "T+"
+cpu_boost_off = "T-"
+
+[[block]]
+block = "memory"
+interval = 1
+format = "M $mem_used.eng(prefix:Mi)"
+format_alt = "S $swap_used.eng(prefix:Mi)"
+
+[[block]]
+block = "sound"
+format = "V {$volume.eng(w:2)|Muted}"
+format_alt = "V Mute"
+[[block.click]]
+button = "left"
+cmd = "pavucontrol"
+
+[[block]]
+block = "battery"
+format = "$icon$percentage ($time_remaining $power)"
+full_format = "$icon$percentage ($time_remaining $power)"
+interval = 2
+
+[[block]]
+block = "temperature"
+format = "T $average"
+interval = 1
+chip = "coretemp-isa-*"
+
+[[block]]
+block = "custom"
+command = ''' [ "$(dunstctl get-pause-level)" = 0 ] && echo "N On" || echo "N Off" '''
+interval = 3
+[[block.click]]
+button = "left"
+cmd = "dunstctl set-paused toggle"
+
+[icons]
+icons = "none"
+[icons.overrides]
+bat = ["▕ ▏", "▕▁▏","▕▂▏", "▕▃▏", "▕▄▏", "▕▅▏", "▕▆▏", "▕▇▏", " █ "]
+bat_charging = "▕▒▏"
+temperature = "T "
+cpu = "C "
+memory = "M "
+memory_swap = "S "
+
+[[block]]
+block = "backlight"
+device = "acpi_video0"
+format = "L $brightness"
+[[block.click]]
+button = "up"
+cmd = "brightnessctl set +5%"
+[[block.click]]
+button = "down"
+cmd = "brightnessctl set 5%-"
+
+[[block]]
+block = "net"
+format = "$device {'$ssid' $signal_strength|Wired}"
+interval = 10
+
+[[block]]
+block = "time"
+interval = 1
+format = "$timestamp.datetime(f:'%F %H:%M:%S (%a)') "
