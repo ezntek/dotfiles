@@ -31,8 +31,10 @@ format_alt = "S $swap_used.eng(prefix:Mi)"
 
 [[block]]
 block = "sound"
+driver = "pulseaudio"
 format = "V {$volume.eng(w:2)|Muted}"
 format_alt = "V Mute"
+
 [[block.click]]
 button = "left"
 cmd = "pavucontrol"
