@@ -24,14 +24,11 @@ exec swayidle -w \
     timeout 400 'doas /usr/bin/zzz' \
     before-sleep 'pgrep -x swaylock || swaylock -f'
 
+exec dbus-update-activation-environment --all
 exec pipewire
 exec ~/.local/bin/runswayidle
 exec --no-startup-id gnome-keyring-daemon --start --components=secrets,ssh,pkcs11
 exec /usr/libexec/polkit-mate-authentication-agent-1 
-exec /usr/libexec/xdg-desktop-portal-wlr 
-exec /usr/libexec/xdg-desktop-portal-gtk 
-exec dbus-update-activation-environment --all && sleep 0.05
-exec gnome-keyring-daemon --start --components=secrets && sleep 0.05
 exec nextcloud
 
 # block sleep for fullscreen apps
