@@ -86,6 +86,7 @@ lsp.format_on_save({
 
 
 local cfg = { server = { on_attach = lsp_on_attach }, capabilities = capabilities }
+local config = { name = "jdtls", cmd = { "jdtls" } }
 
 vim.lsp.config("harper_ls", {
     settings = {
@@ -108,6 +109,7 @@ local lsps = {
     "pyright",
     "csharp_ls",
     "gopls",
+    "jdtls",
 }
 
 vim.lsp.config("serve_d", {

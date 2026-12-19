@@ -15,6 +15,18 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+vim.cmd [[
+map <MiddleMouse> <Nop>
+map <2-MiddleMouse> <Nop>
+map <3-MiddleMouse> <Nop>
+map <4-MiddleMouse> <Nop>
+
+imap <MiddleMouse> <Nop>
+imap <2-MiddleMouse> <Nop>
+imap <3-MiddleMouse> <Nop>
+imap <4-MiddleMouse> <Nop>
+]]
+
 -- hjkl remaps
 vim.keymap.set({ 'n', 'x', 'o' }, '<C-n>', 'n')
 vim.keymap.set({ 'n', 'x', 'o' }, '<C-S-n>', 'N')
@@ -85,6 +97,8 @@ local plugins = {
             vim.cmd [[colorscheme sonokai]]
         end,
     },
+    { "junegunn/vim-easy-align" },
+    { "projekt0n/github-nvim-theme" },
     {
         "azratul/live-share.nvim",
     },
@@ -269,7 +283,9 @@ local plugins = {
         lazy = false,
     },
     {
-        "mfussenegger/nvim-jdtls"
+        "mfussenegger/nvim-jdtls",
+        init = function()
+        end,
     },
     {
         "vyfor/cord.nvim",

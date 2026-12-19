@@ -30,6 +30,7 @@ local function new()
         ["yaml"] = "yaml",
         ["xml"] = "xml",
         ["meson"] = "meson",
+        ["hare"] = "hare",
     }
 
     ts.install(items)
